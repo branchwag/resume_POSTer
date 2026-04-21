@@ -43,9 +43,14 @@ async fn main() -> Result<(), reqwest::Error> {
 
     println!("Status: {}", response.status());
 
-    // Deserialize the response body
     let body: ApiResponse = response.json().await?;
-    println!("Response: {:?}", body);
+
+    if let Some(status) = &body.status {
+        println!("API status: {}", status);
+    }
+    if let Some(message) = &body.message {
+        println!("API message: {}", message);
+    }
 
     Ok(())
 }
